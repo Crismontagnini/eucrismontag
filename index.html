@@ -1,0 +1,745 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--HEAD-->
+<title>Sessão de Mapeamento do Modelo de Amor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+/* Conceito: página editorial em camadas de papel; seções alternam entre claro (areia/off-white) e escuro (vinho, ameixa, musgo), com fios dourados finos e linhas de contorno como símbolo de "mapa". */
+:root{
+  --ink:#141012; --wine:#6B1F2A; --wine-deep:#4F1520; --rose:#D8A7A0; --paper:#F5ECE6; --paper-hi:#FBF7F2;
+  --sand:#E8D8C8; --plum:#341A31; --moss:#222E26; --gold:#B39362; --muted:#5C5055;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+img,svg{max-width:100%}
+p{margin:0 0 1.1em}
+a{color:inherit}
+.wrap{width:min(100%,1160px);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.narrow{max-width:680px}
+.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--paper);color:var(--ink);padding:10px 16px;z-index:100}
+.skip:focus{left:8px;top:8px}
+
+/* tipografia */
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.005em}
+h2{font-size:clamp(30px,4.4vw,54px);line-height:1.12}
+h2 em,h1 em{font-style:italic;color:var(--wine)}
+h3{font-size:clamp(21px,2.2vw,26px);line-height:1.25}
+.eyebrow{font:500 11.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--wine);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.dark .eyebrow{color:var(--rose)}
+.dark h2 em,.dark h1 em{color:var(--rose)}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.65}
+.serif-i{font-family:var(--serif);font-style:italic}
+.sec{padding-block:clamp(76px,10vw,132px);position:relative;scroll-margin-top:72px}
+.sec-head{margin-bottom:clamp(36px,5vw,64px);max-width:860px}
+.dark{color:rgba(245,236,230,.86)}
+.dark h2,.dark h3{color:var(--paper)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sec>.wrap{position:relative;z-index:1}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:19px 34px;border-radius:2px;border:1px solid var(--wine);background:var(--wine);color:var(--paper);transition:background .3s,color .3s,transform .3s,border-color .3s;text-align:center}
+.btn:hover{background:var(--wine-deep);border-color:var(--wine-deep);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+.btn.on-dark{background:var(--rose);border-color:var(--rose);color:var(--ink)}
+.btn.on-dark:hover{background:var(--paper);border-color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--wine)}
+.btn.ghost:hover{background:var(--wine);color:var(--paper)}
+
+/* cabeçalho */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(20,16,18,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(179,147,98,.28)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+.brand{font:500 17px/1.2 var(--serif);color:var(--paper);text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.brand small{font:400 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font:500 11px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:rgba(245,236,230,.82);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--rose);border-color:var(--gold)}
+.nav a.nav-cta{border:1px solid var(--rose);color:var(--rose);padding:11px 18px;border-radius:2px}
+.nav a.nav-cta:hover{background:var(--rose);color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid rgba(216,167,160,.5);color:var(--paper);width:44px;height:44px;border-radius:2px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media (max-width:1020px){
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:8px max(20px,env(safe-area-inset-right,0px)) 22px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(179,147,98,.3);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:16px 0;border-bottom:1px solid rgba(245,236,230,.1);font-size:12px}
+  .nav a.nav-cta{margin-top:16px;text-align:center;border-bottom:1px solid var(--rose)}
+}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#4a2243 0%,var(--plum) 38%,var(--ink) 100%);color:rgba(245,236,230,.88);padding-block:clamp(64px,9vw,120px) clamp(72px,9vw,120px);overflow:hidden;position:relative;scroll-margin-top:72px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:40px;align-items:center;margin-bottom:clamp(48px,7vw,88px)}
+.hero h1{font-size:clamp(40px,7vw,92px);line-height:1.02;color:var(--paper);letter-spacing:-.015em}
+.hero h1 span{display:block}
+.hero h1 em{font-weight:400}
+.hero .sub{font:400 clamp(18px,1.9vw,23px)/1.55 var(--serif);font-style:italic;color:var(--rose);max-width:34ch;margin:30px 0 0}
+.contour{width:100%;height:auto;justify-self:end;max-width:420px}
+.hero-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);border-top:1px solid rgba(179,147,98,.4);padding-top:clamp(32px,4vw,52px)}
+.hero-text p{font-size:17px}
+.hero-text .q{font:400 clamp(21px,2.3vw,28px)/1.4 var(--serif);color:var(--paper)}
+.hero-text .hl{font:italic 500 clamp(22px,2.4vw,30px)/1.3 var(--serif);color:var(--rose);margin:1.4em 0 1em}
+.hero-cta{margin-top:34px}
+@media (max-width:900px){.hero-top{grid-template-columns:1fr}.contour{max-width:240px;justify-self:start;order:-1}.hero-text{grid-template-columns:1fr}}
+
+/* padrões */
+.s-padroes{background:var(--paper)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.two p{font-size:17px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(44px,6vw,76px)}
+.protect{background:var(--paper-hi);border:1px solid var(--sand);padding:36px 30px 34px;border-radius:2px;display:flex;flex-direction:column;gap:16px;position:relative}
+.protect .ic{width:40px;height:40px;color:var(--wine);stroke-width:1.2}
+.protect .tag{font:500 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.protect h3{font-size:clamp(24px,2.6vw,32px)}
+.protect p{margin:0;font-size:16px;color:var(--muted)}
+.note{margin:clamp(36px,5vw,56px) auto 0;max-width:760px;text-align:center;font:italic 400 clamp(18px,1.9vw,22px)/1.6 var(--serif);color:var(--wine-deep);padding-top:32px;border-top:1px solid var(--gold)}
+@media (max-width:900px){.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
+
+/* investigar */
+.s-investigar{background:linear-gradient(180deg,var(--wine) 0%,var(--wine-deep) 100%)}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.six .it{padding:30px 0 36px;border-top:1px solid rgba(216,167,160,.38);display:flex;flex-direction:column;gap:12px}
+.six .ic{color:var(--rose);width:34px;height:34px}
+.six h3{font-size:clamp(21px,2vw,25px)}
+.six p{margin:0;font-size:16px;color:rgba(245,236,230,.8)}
+.closing-note{margin-top:clamp(28px,4vw,48px);max-width:720px;font:400 clamp(20px,2.2vw,27px)/1.5 var(--serif);color:var(--paper)}
+.closing-note p+p{color:var(--rose);font-style:italic}
+@media (max-width:900px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.six{grid-template-columns:1fr}}
+
+/* experiência */
+.s-experiencia{background:var(--paper-hi)}
+.tl{list-style:none;margin:0 auto;padding:0;max-width:860px}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:clamp(20px,3vw,40px);padding-bottom:clamp(34px,5vw,54px);position:relative}
+.tl li::before{content:"";position:absolute;left:31px;top:70px;bottom:6px;width:1px;background:linear-gradient(var(--gold),rgba(179,147,98,.15))}
+.tl li:last-child{padding-bottom:0}.tl li:last-child::before{display:none}
+.num{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:500 25px/1 var(--serif);color:var(--wine);background:var(--paper)}
+.tl .phase{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:6px 0 10px}
+.tl h3{margin-bottom:14px}
+.tl p{color:var(--muted);font-size:16.5px;margin-bottom:.8em}
+@media (max-width:520px){.tl li{grid-template-columns:48px minmax(0,1fr);column-gap:16px}.num{width:48px;height:48px;font-size:20px}.tl li::before{left:23px;top:54px}}
+
+/* materiais */
+.s-materiais{background:radial-gradient(90% 60% at 50% 0%,#F1E3D5 0%,var(--sand) 100%)}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px)}
+.mat{display:flex;flex-direction:column;gap:26px;min-width:0}
+.stage{position:relative;width:100%;max-width:540px;margin:0 auto;aspect-ratio:1/.94;container-type:inline-size}
+.pg{position:absolute;background:var(--paper-hi);box-shadow:0 1px 2px rgba(20,16,18,.12),0 24px 44px -14px rgba(20,16,18,.42)}
+.ln{height:1.05cqw;background:#E4D6C8;border-radius:1px;margin-top:1.7cqw}
+.pg h4{margin:0 0 1.2cqw;font:500 3.1cqw/1.2 var(--serif);color:var(--wine)}
+.pg .small{font:500 1.7cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 2.4cqw}
+.cv{padding:6.5cqw 6cqw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cv::before{content:"";position:absolute;inset:2.4cqw;border:1px solid rgba(179,147,98,.7);pointer-events:none}
+.cv .kick{font:500 1.7cqw/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0}
+.cv .tt{font:500 5.8cqw/1.1 var(--serif);color:var(--paper);margin:0}
+.cv .st{font:italic 400 2.5cqw/1.4 var(--serif);color:var(--rose);margin:3cqw 0 0}
+.cv .by{font:400 1.6cqw/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(245,236,230,.7);margin:0}
+.cv .rule{width:9cqw;height:1px;background:var(--gold);margin:3.2cqw 0}
+/* devolutiva */
+.doc .p3{left:40%;top:4%;width:56%;height:82%;transform:rotate(6deg);padding:6cqw 5cqw}
+.doc .p2{left:29%;top:7%;width:58%;height:84%;transform:rotate(2deg);padding:6cqw 5cqw}
+.doc .cover{left:3%;top:10%;width:54%;height:86%;transform:rotate(-3.5deg);background:var(--plum)}
+/* mapa */
+.wb .p3{left:34%;top:3%;width:60%;height:84%;transform:rotate(5deg);padding:6cqw 5cqw}
+.wb .cover{left:5%;top:9%;width:56%;height:87%;transform:rotate(-3deg);background:var(--wine);padding-left:9cqw}
+.wb .cover .tt{font-size:4.9cqw}
+.wb .rings{position:absolute;left:-1.6cqw;top:3cqw;bottom:3cqw;width:5cqw;background:radial-gradient(circle at 50% 50%,var(--paper) 0 26%,var(--gold) 28% 46%,transparent 48%) 0 0/100% 6.4cqw repeat-y;filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.35))}
+.wb .hex{width:15cqw;height:auto;margin-bottom:3cqw}
+.dim{display:flex;justify-content:space-between;align-items:center;gap:2cqw;padding:1.9cqw 0;border-bottom:1px solid #E4D6C8;font:400 2.1cqw/1.2 var(--sans);color:var(--ink)}
+.dim i{display:flex;gap:.9cqw}
+.dim i b{width:1.7cqw;height:1.7cqw;border:1px solid var(--gold);border-radius:50%;display:block}
+.mat h3{margin-bottom:-8px}
+.mat .st2{font:italic 400 clamp(18px,1.8vw,21px)/1.5 var(--serif);color:var(--wine);margin:0}
+.mat p{margin:0;color:var(--muted);font-size:16.5px}
+.mat .tagline{display:inline-flex;align-items:center;gap:10px;font:500 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.mat .tagline .ic{width:20px;height:20px}
+.dims{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.dims li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.dims li::before{content:"";width:9px;height:9px;border:1px solid var(--gold);border-radius:50%;margin-top:7px;flex:none}
+.warn{border:1px solid rgba(107,31,42,.35);padding:20px 22px;font-size:15px;line-height:1.6;color:var(--ink);background:rgba(251,247,242,.6)}
+.warn strong{display:block;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
+.warn p{margin:0 0 .5em;color:var(--ink);font-size:15px}
+.mats-close{max-width:720px;margin:clamp(48px,6vw,80px) auto 0;text-align:center;font:italic 400 clamp(20px,2.2vw,27px)/1.5 var(--serif);color:var(--wine-deep);padding-top:34px;border-top:1px solid var(--gold)}
+@media (max-width:900px){.mats{grid-template-columns:1fr}}
+@media (max-width:480px){.dims{grid-template-columns:1fr}}
+
+/* para quem */
+.s-paraquem{background:var(--paper)}
+.fit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.fit ul{list-style:none;margin:0;padding:0}
+.fit li{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--sand);font-size:17px;line-height:1.55}
+.fit li:first-child{border-top:1px solid var(--sand)}
+.fit li::before{content:"";flex:none;width:12px;height:12px;border:1px solid var(--gold);border-radius:50%;margin-top:8px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 12px var(--gold)}
+.pull{margin:clamp(40px,5vw,64px) 0 0;padding:clamp(30px,4vw,48px);background:var(--plum);color:var(--paper);font:italic 400 clamp(20px,2.1vw,26px)/1.5 var(--serif);border-radius:2px}
+@media (max-width:900px){.fit{grid-template-columns:1fr}}
+
+/* inclui */
+.s-inclui{background:var(--ink)}
+.five{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.five .it{grid-column:span 2;padding:34px 28px;border:1px solid rgba(179,147,98,.38);display:flex;flex-direction:column;gap:16px;border-radius:2px}
+.five .it:nth-child(4){grid-column:2 / span 2}.five .it:nth-child(5){grid-column:4 / span 2}
+.five .ic{color:var(--rose);width:34px;height:34px}
+.five p{margin:0;font-size:16.5px;color:rgba(245,236,230,.86)}
+.five b{font-weight:500;color:var(--paper)}
+.statement{margin-top:clamp(36px,5vw,60px);max-width:780px;font:italic 400 clamp(21px,2.4vw,30px)/1.45 var(--serif);color:var(--rose);padding-left:26px;border-left:1px solid var(--gold)}
+@media (max-width:900px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five .it,.five .it:nth-child(4),.five .it:nth-child(5){grid-column:auto}.five .it:last-child{grid-column:1 / -1}}
+@media (max-width:560px){.five{grid-template-columns:1fr}}
+
+/* diferença */
+.s-diferenca{background:var(--paper-hi)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.plan{padding:clamp(30px,4vw,48px);border-radius:2px;display:flex;flex-direction:column;gap:18px}
+.plan .lbl{font:500 11px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.plan h3{font-size:clamp(24px,2.6vw,32px)}
+.plan .price{font:500 clamp(34px,4vw,48px)/1 var(--serif)}
+.plan .price small{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px;opacity:.75}
+.plan p{margin:0;font-size:16.5px}
+.plan.a{background:var(--paper);border:1px solid var(--gold);color:var(--ink)}
+.plan.a .lbl,.plan.a .price{color:var(--wine)}
+.plan.a .obj{padding-top:18px;border-top:1px solid var(--sand);color:var(--wine-deep);font-style:italic;font-family:var(--serif);font-size:18px}
+.plan.b{background:var(--plum);border:1px solid var(--plum);color:rgba(245,236,230,.88)}
+.plan.b .lbl,.plan.b .price{color:var(--rose)}
+.plan.b h3{color:var(--paper)}
+.qa{max-width:780px;margin:clamp(44px,6vw,72px) auto 0}
+.qa h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
+.qa .no{font:500 clamp(40px,5vw,64px)/1.1 var(--serif);color:var(--wine);font-style:italic;margin:6px 0 18px}
+.qa p{color:var(--muted)}
+.qa p strong{color:var(--ink);font-weight:500}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+
+/* investimento */
+.s-invest{background:radial-gradient(80% 70% at 50% 0%,#F1E3D5,var(--sand))}
+.invest{max-width:860px;margin:0 auto;background:var(--ink);color:rgba(245,236,230,.88);padding:clamp(44px,7vw,88px) clamp(26px,6vw,80px);text-align:center;position:relative;border-radius:2px;box-shadow:0 30px 60px -28px rgba(20,16,18,.6)}
+.invest::before{content:"";position:absolute;inset:12px;border:1px solid rgba(179,147,98,.55);pointer-events:none}
+.invest h2{color:var(--paper);font-size:clamp(28px,4vw,46px);margin-bottom:26px}
+.invest .big{font:500 clamp(60px,10vw,112px)/1 var(--serif);color:var(--rose);margin:10px 0 28px;letter-spacing:-.02em}
+.invest p{max-width:54ch;margin-inline:auto}
+.invest .btn{margin-top:18px}
+.invest .eyebrow::before{display:none}
+.invest .legal{margin:26px auto 0;font-size:13.5px;line-height:1.6;color:rgba(245,236,230,.62);max-width:52ch}
+
+/* faq */
+.s-faq{background:var(--paper)}
+.faq{max-width:860px;margin-inline:auto;border-top:1px solid var(--gold)}
+.faq details{border-bottom:1px solid var(--sand)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:26px 0;font:500 clamp(18px,1.9vw,22px)/1.4 var(--serif);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;margin-top:9px;border-right:1.5px solid var(--wine);border-bottom:1.5px solid var(--wine);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:15px}
+.faq summary:hover{color:var(--wine)}
+.faq .ans{padding:0 44px 28px 0;color:var(--muted);font-size:16.5px}
+.faq .ans p{margin:0}
+
+/* práticas */
+.s-info{background:var(--paper-hi)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
+.info .row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--sand)}
+.info .ic{color:var(--wine);width:28px;height:28px;margin-top:2px}
+.info dt{font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.info dd{margin:0;font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+.info dd a{text-decoration-color:var(--gold);text-underline-offset:4px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.contact-actions .btn{padding:14px 22px;font-size:11.5px}
+.privacy{margin-top:clamp(32px,4vw,48px);padding:22px 26px;background:var(--paper);border:1px solid var(--sand);font-size:15px;color:var(--muted);display:flex;gap:16px;align-items:flex-start}
+.privacy .ic{color:var(--wine);margin-top:2px}
+.privacy p{margin:0}
+@media (max-width:820px){.info{grid-template-columns:1fr}}
+
+/* encerramento */
+.s-end{background:radial-gradient(100% 80% at 20% 0%,#2e3f33 0%,var(--moss) 55%,#18211b 100%);padding-block:clamp(88px,12vw,160px);text-align:center}
+.s-end h2{font-size:clamp(32px,5.4vw,66px);line-height:1.1;max-width:18em;margin-inline:auto;color:var(--paper)}
+.s-end h2 em{color:var(--rose)}
+.s-end .txt{max-width:640px;margin:clamp(30px,4vw,48px) auto 0;font-size:18px}
+.s-end .txt .last{font:italic 400 clamp(22px,2.4vw,30px)/1.4 var(--serif);color:var(--rose);margin-top:1.4em}
+.s-end .btn{margin-top:30px}
+.orn{width:70px;height:1px;background:var(--gold);margin:0 auto 38px}
+footer{background:#111812;color:rgba(245,236,230,.6);font-size:12.5px;letter-spacing:.06em;padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));text-align:center}
+footer b{font:500 15px var(--serif);color:var(--paper);letter-spacing:0;display:block;margin-bottom:6px}
+
+/* entrada suave */
+.rv{transition:opacity .9s ease,transform .9s ease}
+.rv.hide{opacity:0;transform:translateY(16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.btn,.btn svg{transition:none}.rv.hide{opacity:1;transform:none}}
+</style>
+<!--/HEAD-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-path" viewBox="0 0 24 24"><path d="M4 19c4.5 0 3-7 8-7s3.5-7 8-7"/><circle cx="4" cy="19" r="1.4"/><circle cx="20" cy="5" r="1.4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path d="M10 19.5V14h4v5.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.2h-4.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.7-3 7.6-7 9.5-4-1.9-7-4.8-7-9.5V6z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 4h5.5v16H14"/><path d="M3 12h10.5M9.5 8l4 4-4 4"/></symbol>
+    <symbol id="i-give" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M3 13h18c0 4.3-3.9 7-9 7s-9-2.7-9-7z"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1"/><path d="M2.5 19h19"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="1.5"/><path d="M15.5 10.5L21 7.5v9l-5.5-3"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M6.5 15h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l3 3 5.6-6.2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15.5" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20.5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Cristiane Montagnini<small>Terapeuta e Mentora Sistêmica</small></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#padroes">A sessão</a>
+      <a href="#experiencia">Como funciona</a>
+      <a href="#materiais">Materiais</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="#informacoes">Informações</a>
+      <a class="nav-cta" href="#investimento">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ SEÇÃO 1 — HERO ============ -->
+<section class="hero grain dark" id="inicio">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Atendimento individual</p>
+        <h1><span>Sessão de Mapeamento</span><span><em>do Modelo de Amor</em></span></h1>
+        <p class="sub">Compreenda o que você aprendeu sobre o amor e como esse modelo pode estar influenciando suas escolhas hoje.</p>
+      </div>
+      <svg class="contour" viewBox="0 0 400 400" aria-hidden="true">
+        <g fill="none" stroke="#B39362" stroke-width="1">
+          <ellipse cx="200" cy="200" rx="188" ry="124" transform="rotate(-24 200 200)" opacity=".22"/>
+          <ellipse cx="204" cy="198" rx="158" ry="102" transform="rotate(-18 200 200)" opacity=".3"/>
+          <ellipse cx="210" cy="194" rx="126" ry="80" transform="rotate(-10 200 200)" opacity=".4"/>
+          <ellipse cx="216" cy="192" rx="94" ry="58" transform="rotate(-2 200 200)" opacity=".5"/>
+          <ellipse cx="222" cy="190" rx="62" ry="36" transform="rotate(8 200 200)" opacity=".62"/>
+          <ellipse cx="228" cy="188" rx="32" ry="17" transform="rotate(16 200 200)" opacity=".75"/>
+        </g>
+        <circle cx="228" cy="188" r="4.5" fill="#D8A7A0"/>
+        <circle cx="228" cy="188" r="13" fill="none" stroke="#D8A7A0" opacity=".55"/>
+      </svg>
+    </div>
+
+    <div class="hero-text">
+      <div class="rv">
+        <p class="q">Você deseja viver uma relação diferente, mas percebe que algumas situações continuam se repetindo?</p>
+        <p>Talvez você se envolva com homens emocionalmente indisponíveis. Talvez tenha dificuldade de confiar, sinta necessidade de controlar o que acontece ou passe tanto tempo tentando agradar que acaba deixando suas próprias necessidades de lado.</p>
+        <p>Ou talvez você deseje construir uma relação estável, mas, quando ela começa a se tornar possível, alguma coisa dentro de você parece recuar.</p>
+        <p class="hl">Essas reações podem ter uma história.</p>
+      </div>
+      <div class="rv">
+        <p>Antes mesmo dos seus primeiros relacionamentos, você já estava aprendendo sobre o amor: observando a relação dos seus pais, percebendo como sua mãe era tratada, como seu pai se posicionava, o que era demonstrado, o que era silenciado e o que parecia necessário fazer para receber afeto.</p>
+        <p>Essas experiências podem ter contribuído para formar um modelo interno de relacionamento — referências, crenças e expectativas que influenciam a maneira como você se aproxima, confia, recebe amor, estabelece limites e faz suas escolhas.</p>
+        <p>A Sessão de Mapeamento do Modelo de Amor é um atendimento individual criado para investigar essas referências e compreender como elas podem estar presentes na sua vida amorosa atual.</p>
+        <div class="hero-cta">
+          <a class="btn on-dark" href="#investimento">Quero conhecer a sessão <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 2 — PADRÕES ============ -->
+<section class="sec s-padroes" id="padroes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">O que está por trás dos seus padrões?</p>
+      <h2>Talvez você esteja tentando mudar sua história amorosa <em>sem compreender completamente</em> o que está por trás dela.</h2>
+    </div>
+    <div class="two">
+      <div class="rv">
+        <p class="lead">Muitas mulheres sabem exatamente o que não querem viver em um relacionamento.</p>
+        <p>Não querem ser traídas. Não querem ser abandonadas. Não querem precisar implorar por atenção, competir por prioridade ou abrir mão da própria identidade para manter alguém ao seu lado.</p>
+        <p>Mas saber o que não deseja repetir nem sempre é suficiente para construir uma história diferente.</p>
+      </div>
+      <div class="rv">
+        <p>Isso porque nossas referências sobre o amor começam a ser formadas muito antes dos nossos relacionamentos adultos.</p>
+        <p>Aprendemos observando. Observamos como nossos pais se relacionavam, como o afeto era demonstrado, como os conflitos eram resolvidos, quem precisava ceder, quem tinha voz, quem era cuidado e quem precisava cuidar de todos.</p>
+        <p>A partir dessas experiências, podemos desenvolver crenças e expectativas sobre o que significa amar e ser amada.</p>
+        <p><strong style="font-weight:500">Essas referências não determinam nosso destino, mas podem influenciar nossas escolhas e reações.</strong></p>
+      </div>
+    </div>
+
+    <div class="three">
+      <article class="protect rv">
+        <svg class="ic" aria-hidden="true"><use href="#i-door"/></svg>
+        <span class="tag">Forma de proteção</span>
+        <h3>A Fugitiva</h3>
+        <p>Deseja construir uma relação, mas pode recuar quando o compromisso começa a se tornar real. Associa intimidade ou compromisso à possibilidade de perder sua liberdade.</p>
+      </article>
+      <article class="protect rv">
+        <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
+        <span class="tag">Forma de proteção</span>
+        <h3>A Vigilante</h3>
+        <p>Observa sinais, interpreta silêncios, antecipa ameaças e tenta controlar o que acontece para evitar ser surpreendida por uma possível rejeição ou traição.</p>
+      </article>
+      <article class="protect rv">
+        <svg class="ic" aria-hidden="true"><use href="#i-give"/></svg>
+        <span class="tag">Forma de proteção</span>
+        <h3>A Doadora</h3>
+        <p>Agradar, ceder, compreender e fazer pelo outro podem se tornar formas de tentar garantir amor e permanência, mesmo quando suas próprias necessidades ficam em segundo plano.</p>
+      </article>
+    </div>
+    <p class="note rv">Essas são algumas formas possíveis de proteção emocional. Elas não são rótulos nem diagnósticos. São comportamentos que podem ajudar você a reconhecer aspectos da sua própria história.</p>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 3 — O QUE VAMOS INVESTIGAR ============ -->
+<section class="sec s-investigar dark grain" id="encontro">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">O encontro</p>
+      <h2>O que vamos olhar durante o nosso encontro?</h2>
+    </div>
+    <div class="six">
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-path"/></svg><h3>Sua história amorosa</h3><p>Experiências, situações recorrentes, dificuldades e desejos. Vamos observar o que aconteceu, o que se repete e o que você gostaria de viver de maneira diferente.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><h3>Suas referências de amor</h3><p>O que você aprendeu observando as relações familiares e as figuras que fizeram parte da sua formação. Como o amor era demonstrado, recebido, negociado e vivido dentro de casa.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h3>Suas crenças</h3><p>Ideias sobre ser amada, confiar, se entregar, ser escolhida, depender, receber cuidado e construir uma relação.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg><h3>Seus padrões de comportamento</h3><p>As formas como você reage quando sente medo, insegurança, rejeição, vulnerabilidade ou ameaça de perda.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h3>Suas formas de proteção</h3><p>Se você tende a fugir, vigiar, controlar, agradar, silenciar ou se fechar diante da possibilidade de se machucar.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><h3>Seus pontos de atenção</h3><p>Aspectos da sua história que merecem ser compreendidos e trabalhados para que você possa construir escolhas mais conscientes.</p></div>
+    </div>
+    <div class="closing-note rv">
+      <p>Não se trata de encontrar culpados ou reduzir sua história a uma única experiência.</p>
+      <p>Trata-se de conectar informações, reconhecer possíveis padrões e compreender melhor o que acontece com você nas relações.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 4 — COMO FUNCIONA ============ -->
+<section class="sec s-experiencia" id="experiencia">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Como funciona a experiência?</p>
+      <h2>Uma experiência organizada em <em>cinco fases</em></h2>
+    </div>
+    <ol class="tl">
+      <li class="rv"><div class="num">1</div><div><p class="phase">Fase 1</p><h3>Preparação</h3><p>Após o agendamento, você receberá um formulário para compartilhar informações importantes sobre sua história, suas experiências familiares, suas dificuldades e o relacionamento que deseja construir.</p><p>Essas respostas me ajudam a conhecer seu contexto e preparar nosso encontro.</p></div></li>
+      <li class="rv"><div class="num">2</div><div><p class="phase">Fase 2</p><h3>Mapeamento</h3><p>No nosso encontro individual, vamos aprofundar as informações do formulário e investigar seu modelo internalizado de amor, suas crenças, referências e padrões.</p></div></li>
+      <li class="rv"><div class="num">3</div><div><p class="phase">Fase 3</p><h3>Devolutiva e clareza</h3><p>Vamos organizar o que foi identificado, reconhecer as principais dinâmicas que podem estar influenciando sua vida amorosa e identificar os pontos que merecem atenção.</p></div></li>
+      <li class="rv"><div class="num">4</div><div><p class="phase">Fase 4</p><h3>Mapa da Permissão</h3><p>Após a sessão, você receberá o Mapa da Permissão, um material complementar de reflexão para aprofundar sua percepção sobre como tem se permitido — ou não — viver o amor, receber, confiar, se posicionar e construir intimidade.</p></div></li>
+      <li class="rv"><div class="num">5</div><div><p class="phase">Fase 5</p><h3>Direcionamento</h3><p>Ao final, você terá uma compreensão inicial mais organizada da sua história e poderá avaliar os caminhos possíveis para continuar seu desenvolvimento.</p><p>Se fizer sentido para você e houver indicação, apresentarei também a possibilidade de um acompanhamento mais aprofundado. A decisão de continuar será sempre sua.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 5 — MATERIAIS ============ -->
+<section class="sec s-materiais" id="materiais">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Materiais exclusivos</p>
+      <h2>O que você <em>leva com você</em> depois do encontro</h2>
+    </div>
+
+    <div class="mats">
+      <!-- MATERIAL 1 -->
+      <article class="mat rv">
+        <div class="stage doc" role="img" aria-label="Ilustração do documento Devolutiva do Mapeamento: capa em tons de ameixa com páginas internas parcialmente visíveis">
+          <div class="pg p3">
+            <p class="small">Pontos de atenção</p>
+            <div class="ln" style="width:90%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:52%"></div>
+            <div class="ln" style="width:88%;margin-top:4cqw"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:80%"></div>
+          </div>
+          <div class="pg p2">
+            <p class="small">Seu modelo de amor</p>
+            <h4>Referências</h4><div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div>
+            <h4 style="margin-top:3.4cqw">Crenças</h4><div class="ln" style="width:86%"></div><div class="ln" style="width:64%"></div>
+            <h4 style="margin-top:3.4cqw">Padrões de comportamento</h4><div class="ln" style="width:90%"></div><div class="ln" style="width:72%"></div>
+            <h4 style="margin-top:3.4cqw">Formas de proteção</h4><div class="ln" style="width:82%"></div>
+          </div>
+          <div class="pg cv cover">
+            <p class="kick">Material personalizado</p>
+            <div>
+              <p class="tt">Devolutiva do Mapeamento</p>
+              <div class="rule"></div>
+              <p class="st" style="margin-top:0">Seu modelo de amor: referências, padrões e pontos de atenção.</p>
+            </div>
+            <p class="by">Cristiane Montagnini</p>
+          </div>
+        </div>
+        <span class="tagline"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Enviada em até 24 horas após o atendimento</span>
+        <h3>Devolutiva do Mapeamento</h3>
+        <p class="st2">Seu modelo de amor: referências, padrões e pontos de atenção.</p>
+        <p>Após a sessão, você receberá um material personalizado com a organização dos principais pontos trabalhados durante nosso encontro.</p>
+        <p>Ele reunirá as principais referências, crenças, padrões de comportamento, formas de proteção e pontos de atenção identificados na sua história.</p>
+        <p>Um registro para que você possa revisitar suas percepções, compreender melhor o que foi trabalhado e ter clareza sobre os aspectos que merecem atenção.</p>
+        <p><strong style="font-weight:500;color:var(--ink)">Prazo de envio:</strong> até 24 horas após o atendimento.</p>
+      </article>
+
+      <!-- MATERIAL 2 -->
+      <article class="mat rv">
+        <div class="stage wb" role="img" aria-label="Ilustração do workbook Mapa da Permissão: caderno em vinho com espiral e página interna com as seis dimensões">
+          <div class="pg p3">
+            <p class="small">As seis dimensões</p>
+            <div class="dim"><span>Receber amor</span><i><b></b><b></b><b></b><b></b><b></b></i></div>
+            <div class="dim"><span>Confiar</span><i><b></b><b></b><b></b><b></b><b></b></i></div>
+            <div class="dim"><span>Ser vulnerável</span><i><b></b><b></b><b></b><b></b><b></b></i></div>
+            <div class="dim"><span>Se posicionar</span><i><b></b><b></b><b></b><b></b><b></b></i></div>
+            <div class="dim"><span>Construir intimidade</span><i><b></b><b></b><b></b><b></b><b></b></i></div>
+            <div class="dim"><span>Viver uma história diferente</span><i><b></b><b></b><b></b><b></b><b></b></i></div>
+          </div>
+          <div class="pg cv cover">
+            <div class="rings"></div>
+            <div>
+              <svg class="hex" viewBox="0 0 100 100" fill="none" stroke="#B39362" stroke-width="1" aria-hidden="true"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28"/><polygon points="50,24 72,37 72,63 50,76 28,63 28,37" opacity=".7"/><path d="M50 6v88M12 28l76 44M88 28L12 72" opacity=".35"/><circle cx="50" cy="50" r="3" fill="#D8A7A0" stroke="none"/></svg>
+              <p class="kick">Workbook digital</p>
+            </div>
+            <div>
+              <p class="tt">Mapa da sua permissão para viver um relacionamento amoroso</p>
+              <p class="st">Você está se permitindo viver o amor que deseja?</p>
+            </div>
+            <p class="by">Cristiane Montagnini</p>
+          </div>
+        </div>
+        <span class="tagline"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg>Ferramenta complementar de reflexão</span>
+        <h3>Mapa da sua permissão para viver um relacionamento amoroso</h3>
+        <p class="st2">Você está se permitindo viver o amor que deseja?</p>
+        <p>Existe uma diferença entre desejar um relacionamento e se sentir disponível para viver tudo aquilo que uma relação envolve.</p>
+        <p>Você pode desejar intimidade, mas ter dificuldade de confiar. Pode querer compromisso, mas sentir medo de perder sua liberdade. Pode desejar ser cuidada, mas não saber receber.</p>
+        <p>O Mapa da Permissão é uma ferramenta complementar de reflexão para ajudar você a observar sua disponibilidade emocional para viver uma relação, reconhecer possíveis resistências e perceber como suas crenças e formas de proteção aparecem quando existe a possibilidade de amar e ser amada.</p>
+        <p style="color:var(--ink);font-weight:500">O mapa contempla seis dimensões:</p>
+        <ul class="dims">
+          <li>Permissão para receber amor.</li>
+          <li>Permissão para confiar.</li>
+          <li>Permissão para ser vulnerável.</li>
+          <li>Permissão para se posicionar.</li>
+          <li>Permissão para construir intimidade.</li>
+          <li>Permissão para viver uma história diferente.</li>
+        </ul>
+        <div class="warn">
+          <strong>Importante</strong>
+          <p>O Mapa da Permissão não é um teste psicológico, diagnóstico ou classificação que determina se uma mulher está apta ou não a viver um relacionamento.</p>
+          <p>É uma ferramenta complementar de reflexão.</p>
+        </div>
+      </article>
+    </div>
+    <p class="mats-close rv">Dois materiais complementares para que você possa revisitar o que foi trabalhado e continuar aprofundando sua percepção sobre a própria história.</p>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 6 — PARA QUEM ============ -->
+<section class="sec s-paraquem" id="para-quem">
+  <div class="wrap">
+    <div class="fit">
+      <div class="rv">
+        <p class="eyebrow">Para quem é essa sessão?</p>
+        <h2>Talvez este encontro faça sentido para você <em>se...</em></h2>
+        <p class="pull">Você não precisa estar em um relacionamento neste momento para fazer esse trabalho. O desejo de compreender sua história e construir relações diferentes já pode ser um ponto de partida.</p>
+      </div>
+      <ul class="rv">
+        <li>Percebe que repete situações dolorosas nos relacionamentos.</li>
+        <li>Deseja compreender por que tem dificuldade de confiar, se entregar ou estabelecer limites.</li>
+        <li>Sente que alterna entre querer proximidade e precisar se afastar.</li>
+        <li>Percebe que se anula, agrada demais ou precisa controlar o que acontece para se sentir segura.</li>
+        <li>Deseja construir uma relação diferente, mas ainda não compreende completamente o que pode estar dificultando essa experiência.</li>
+        <li>Quer olhar para sua história e entender melhor as referências de amor que carrega.</li>
+        <li>Deseja sair da repetição e desenvolver uma maneira mais consciente de se relacionar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 7 — O QUE VOCÊ RECEBE ============ -->
+<section class="sec s-inclui dark grain" id="inclui">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">O que você recebe</p>
+      <h2>O que está incluído no seu investimento?</h2>
+    </div>
+    <div class="five">
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><p>Um atendimento individual de mapeamento do seu modelo de amor, com <b>duração média de 1h a 1h30</b>.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><p>Investigação dos principais padrões, crenças, referências e formas de proteção identificados na sua história.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg><p>Uma devolutiva com os pontos mais importantes que surgiram durante a sessão.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><p>Um material personalizado com a organização dos principais pontos trabalhados, <b>enviado em até 24 horas</b>.</p></div>
+      <div class="it rv"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><p>O Mapa da Permissão, como ferramenta complementar de reflexão e aprofundamento.</p></div>
+    </div>
+    <p class="statement rv">Esta sessão é um atendimento completo e independente. Você não precisa contratar um acompanhamento posterior para aproveitar o que será trabalhado nela.</p>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 8 — DIFERENÇA ============ -->
+<section class="sec s-diferenca" id="diferenca">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Duas formas de trabalho</p>
+      <h2>Compreender sua história é um começo. <em>Aprofundar o trabalho é uma escolha.</em></h2>
+    </div>
+    <div class="duo">
+      <article class="plan a rv">
+        <span class="lbl">Atendimento independente</span>
+        <h3>Sessão de Mapeamento do Modelo de Amor</h3>
+        <div class="price"><small>Investimento</small>R$347,00</div>
+        <p>É um atendimento individual e independente, voltado à investigação da sua história amorosa, suas referências, crenças, padrões e formas de proteção.</p>
+        <p>Você recebe uma devolutiva, um material personalizado e o Mapa da Permissão.</p>
+        <p class="obj">Objetivo: oferecer compreensão e direcionamento inicial.</p>
+      </article>
+      <article class="plan b rv">
+        <span class="lbl">Continuidade opcional</span>
+        <h3>Acompanhamento individual</h3>
+        <div class="price"><small>Investimento</small>R$2.400,00</div>
+        <p>É um processo mais aprofundado, voltado ao trabalho sobre os pontos identificados no mapeamento.</p>
+        <p>A proposta é dar continuidade à investigação e trabalhar as crenças, padrões, referências e comportamentos relacionados às dificuldades que você deseja transformar.</p>
+        <p>A continuidade é apresentada de acordo com as necessidades identificadas, os objetivos da cliente e a estrutura do serviço.</p>
+      </article>
+    </div>
+    <div class="qa rv">
+      <h3>Preciso contratar o acompanhamento depois da sessão?</h3>
+      <p class="no">Não.</p>
+      <p><strong>A sessão de mapeamento tem valor e entrega próprios.</strong> Você pode realizá-la, receber seu material e utilizar as reflexões para compreender melhor sua história, sem contratar outro serviço.</p>
+      <p>Se, depois da sessão, você desejar aprofundar o trabalho e houver adequação entre suas necessidades e a proposta de acompanhamento, poderá conhecer os detalhes e decidir se deseja continuar.</p>
+      <p><strong>Não existe obrigação de contratar o acompanhamento.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 9 — INVESTIMENTO ============ -->
+<section class="sec s-invest" id="investimento">
+  <div class="wrap">
+    <div class="invest rv">
+      <p class="eyebrow" style="justify-content:center;color:var(--rose)">Investimento e agendamento</p>
+      <h2>Seu primeiro passo para compreender sua história amorosa.</h2>
+      <div class="big">R$347,00</div>
+      <p>O valor inclui o atendimento individual, o material personalizado de devolutiva e o Mapa da Permissão.</p>
+      <p>É um encontro preparado e conduzido de acordo com a sua história, com espaço para investigação, reflexão e direcionamento.</p>
+      <a class="btn on-dark" data-book href="https://calendar.app.google/WFSh5hNd2dPxHCsu9" target="_blank" rel="noopener">Agendar minha sessão <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p class="legal">Ao realizar o agendamento, você confirma que leu e compreendeu as informações sobre o atendimento, seu investimento e o que está incluído.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 10 — FAQ ============ -->
+<section class="sec s-faq" id="perguntas">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Dúvidas</p>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq rv" id="faq">
+      <details><summary>A sessão é apenas uma conversa inicial para vender o acompanhamento?</summary><div class="ans"><p>Não. A Sessão de Mapeamento do Modelo de Amor é um atendimento completo e independente. Durante o encontro, vamos investigar sua história, organizar os principais padrões identificados e construir uma devolutiva. A possibilidade de acompanhamento é apresentada somente como uma alternativa de continuidade, caso faça sentido para você.</p></div></details>
+      <details><summary>Preciso contratar o acompanhamento de R$2.400 depois?</summary><div class="ans"><p>Não. Você pode realizar apenas a sessão de mapeamento e receber todas as entregas incluídas. A continuidade é opcional.</p></div></details>
+      <details><summary>O que preciso fazer antes da sessão?</summary><div class="ans"><p>Após o agendamento, você receberá um formulário de preparação. Ele reúne perguntas sobre sua história amorosa, suas experiências e seus objetivos. Responda com sinceridade, respeitando seus limites.</p></div></details>
+      <details><summary>O que é o Mapa da Permissão?</summary><div class="ans"><p>É um material complementar de reflexão que ajuda você a observar sua disponibilidade para receber amor, confiar, ser vulnerável, se posicionar e construir intimidade. Ele não é um diagnóstico ou teste de aptidão para relacionamentos.</p></div></details>
+      <details><summary>Quando receberei os materiais?</summary><div class="ans"><p>O material personalizado de devolutiva será enviado em até 24 horas após o atendimento. O Mapa da Permissão também será disponibilizado como complemento à sessão.</p></div></details>
+      <details><summary>Preciso estar em um relacionamento atualmente?</summary><div class="ans"><p>Não. O mapeamento também pode fazer sentido para mulheres solteiras que desejam compreender suas experiências anteriores e construir referências mais conscientes para suas próximas relações.</p></div></details>
+      <details><summary>A sessão garante que vou transformar meus padrões?</summary><div class="ans"><p>A sessão tem como objetivo oferecer investigação, compreensão e direcionamento inicial. Reconhecer padrões é um passo importante, mas mudanças mais profundas podem exigir continuidade e trabalho ao longo do tempo. Não existe promessa de resultado instantâneo.</p></div></details>
+      <!-- ✏️ REVISAR: resposta redigida a partir da sua orientação (não apresentar como substituto de psicoterapia). Ajuste ao seu escopo profissional. -->
+      <details><summary>O atendimento substitui psicoterapia?</summary><div class="ans"><p>Não. A Sessão de Mapeamento é um atendimento de autoconhecimento e desenvolvimento pessoal, conduzido a partir de uma abordagem sistêmica. Ela não substitui psicoterapia, acompanhamento psicológico ou psiquiátrico, nem outros cuidados em saúde mental. Se você está atravessando um momento de intenso sofrimento emocional, procure também o apoio de um profissional de saúde mental.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 11 — INFORMAÇÕES PRÁTICAS ============ -->
+<section class="sec s-info" id="informacoes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Informações práticas</p>
+      <h2>Tudo o que você precisa saber <em>antes de agendar</em></h2>
+    </div>
+    <!-- ✏️ EDITE AQUI: os textos dentro de cada <dd> são os campos de informações práticas -->
+    <dl class="info">
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg><div><dt>Formato do atendimento</dt><dd>Online</dd></div></div>
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg><div><dt>Plataforma ou local</dt><dd>Zoom</dd></div></div>
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><div><dt>Duração da sessão</dt><dd>1h a 1h30</dd></div></div>
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><div><dt>Forma de pagamento</dt><dd>Pix ou cartão (com taxas)</dd></div></div>
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><dt>Confirmação do agendamento</dt><dd>Via WhatsApp</dd></div></div>
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><div><dt>Cancelamento e remarcação</dt><dd>Cancelamento em até 5 horas antes do atendimento e remarcação até 2 horas antes.</dd></div></div>
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><div><dt>Prazo de envio dos materiais</dt><dd>Até 24 horas após a sessão</dd></div></div>
+      <div class="row rv"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><div><dt>Canal de contato para dúvidas</dt><dd>+55 11 98942-6858<br>cmontagnini.it@gmail.com
+        <div class="contact-actions">
+          <a class="btn ghost" data-wa href="https://wa.me/5511989426858" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" data-mail href="mailto:cmontagnini.it@gmail.com">E-mail</a>
+        </div></dd></div></div>
+    </dl>
+    <div class="privacy rv"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><p>As informações compartilhadas durante a preparação e o atendimento devem ser tratadas com confidencialidade, respeitando os limites e as condições profissionais aplicáveis ao serviço.</p></div>
+  </div>
+</section>
+
+<!-- ============ SEÇÃO 12 — ENCERRAMENTO ============ -->
+<section class="sec s-end dark grain" id="encerramento">
+  <div class="wrap">
+    <div class="orn" aria-hidden="true"></div>
+    <h2 class="rv">Você não precisa continuar vivendo no amor <em>a história que aprendeu a chamar de normal.</em></h2>
+    <div class="txt rv">
+      <p>Você não escolheu todas as referências que recebeu sobre o amor.</p>
+      <p>Mas pode começar a compreender como elas influenciam suas escolhas, reconhecer o que deseja transformar e construir, com mais consciência, uma história diferente.</p>
+      <p class="last">Talvez seja hora de olhar para sua história com mais profundidade.</p>
+      <a class="btn on-dark" data-book href="https://calendar.app.google/WFSh5hNd2dPxHCsu9" target="_blank" rel="noopener">Quero agendar minha sessão <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><b>Cristiane Montagnini</b>Terapeuta e Mentora Sistêmica</div>
+</footer>
+
+<script>
+/* ===========================================================
+   ✏️ CONFIGURAÇÃO — edite apenas esta área para trocar links
+   =========================================================== */
+const CONFIG = {
+  agendamentoUrl: "https://calendar.app.google/WFSh5hNd2dPxHCsu9", // link do Google Agenda
+  whatsappNumero: "5511989426858",                                  // DDI + DDD + número, só dígitos
+  whatsappMensagem: "Olá, Cristiane! Tenho uma dúvida sobre a Sessão de Mapeamento do Modelo de Amor.",
+  email: "cmontagnini.it@gmail.com"
+};
+/* =========================================================== */
+
+(function(){
+  document.querySelectorAll('[data-book]').forEach(a => { a.href = CONFIG.agendamentoUrl; });
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = 'https://wa.me/' + CONFIG.whatsappNumero + '?text=' + encodeURIComponent(CONFIG.whatsappMensagem);
+  });
+  document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + CONFIG.email; });
+
+  /* menu móvel */
+  const btn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+  function setMenu(open){ nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); }
+  btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* acordeão: abre uma pergunta por vez */
+  const items = document.querySelectorAll('#faq details');
+  items.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) items.forEach(o => { if (o !== d) o.open = false; });
+  }));
+
+  /* animações de entrada discretas: só o que está abaixo da dobra */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.remove('hide'); io.unobserve(e.target); }
+    }), { threshold: .08, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.rv').forEach(el => {
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('hide'); io.observe(el); }
+    });
+  }
+})();
+</script>
+
+</body></html>
